@@ -7,7 +7,7 @@ const blogPosts = [
     id: 'senior-year-reflection',
     title: 'Senior Year Reflection',
     excerpt: 'Looking back on my final year of college and the lessons learned along the way.',
-    date: 'January 10, 2026',
+    date: 'January 13, 2026',
     readTime: '5 min read',
   },
   {
