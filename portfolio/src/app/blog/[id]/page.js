@@ -4,6 +4,8 @@ import styles from './blog.module.css';
 import { blogData } from './blogData';
 import ReactMarkdown from 'react-markdown';
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.keys(blogData).map((id) => ({
     id: id,

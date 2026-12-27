@@ -4,6 +4,9 @@ import styles from "./professional.module.css";
 import professionalData from "./professionalData";
 import Image from "next/image";
 
+// Any other address is a real 404.
+export const dynamicParams = false;
+
 // Define generateMetadata to replace next/head
 export async function generateMetadata({ params }) {
   const { id } = params;
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: experience.title,
       description: `Professional experience at ${experience.company}`,
-      url: `https://grantwasserman.com/professional/${id}`,
+      url: `/${id}`,
       type: "website",
     },
   };

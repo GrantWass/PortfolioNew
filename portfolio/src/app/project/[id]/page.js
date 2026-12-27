@@ -4,6 +4,8 @@ import styles from "./project.module.css";
 import projectData from "./projectData";
 import Lightbox from "./lightbox";
 
+export const dynamicParams = false;
+
 // Define generateMetadata to replace next/head
 export async function generateMetadata({ params }) {
   const { id } = params;
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: project.title,
       description: project.summary,
-      url: `https://grantwasserman.com/project/${id}`,
+      url: `/project/${id}`,
       type: "website",
       images: [
         {
