@@ -28,6 +28,7 @@ export async function generateMetadata({ params }) {
       description: `Professional experience at ${experience.company}`,
       url: `/${id}`,
       type: "website",
+      images: [experience.image],
     },
   };
 }

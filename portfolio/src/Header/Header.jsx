@@ -9,9 +9,9 @@ export default function Header() {
   return (
     <header className={styles.container}>
       <div className={styles.textContainer}>
-        <div className={styles.title}>
+        <h1 className={styles.title}>
           Hi, I am <strong className={styles.highlight}>Grant Wasserman</strong>
-        </div>
+        </h1>
         <div className={styles.subtitle}>
           I am a <WordTransition /> 
         </div>

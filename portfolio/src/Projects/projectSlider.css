@@ -108,29 +108,12 @@
 }
 
 .links > p,
-.links > button {
-  text-decoration: underline;
-  font-size: 1.3rem;
-  margin-top: -25px;
-  width: fit-content;
-  color: rgb(85, 84, 84);
-  font-style: italic;
-}
-
-.links > button {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-}
-
-.links > p:hover,
-.links > button:hover {
+.links > p:hover {
   cursor: pointer;
   color: black;
 }
 
-.links > button:focus-visible {
+.links > a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
   color: black;
@@ -248,6 +231,11 @@
   font-weight: normal;
   transform: rotate(90deg);
   white-space: nowrap;
+}
+
+.sideContentTitle > a {
+  color: inherit;
+  text-decoration: none;
 }
 
 @media (max-width: 1300px) {

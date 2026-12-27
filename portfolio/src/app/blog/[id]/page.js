@@ -36,6 +36,19 @@ export default function BlogPost({ params }) {
 
   return (
     <div className={styles.container}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: blog.title,
+            datePublished: new Date(`${blog.date} UTC`).toISOString().slice(0, 10),
+            url: `https://www.grantwasserman.com/blog/${blog.id}`,
+            author: { "@type": "Person", name: "Grant Wasserman", url: "https://www.grantwasserman.com" },
+          }),
+        }}
+      />
       <div className={styles.header}>
         <Link href="/blog" className={styles.backLink}>
           ← Back to Blog

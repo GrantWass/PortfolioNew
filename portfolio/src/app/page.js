@@ -8,28 +8,25 @@ import { GiClick } from "react-icons/gi";
 import Projects from "../Projects/ProjectSlider";
 
 export const metadata = {
-  title: "Grant's Portfolio",
-  description: "Grant's portfolio showcasing work experiences and projects",
-  openGraph: {
-    title: "Grant's Portfolio",
-    description:
-      "Explore the projects and professional experiences of Grant Wasserman.",
-    url: "https://grantwasserman.com",
-    // images: [
-    //   {
-    //     url: "https://grantwasserman.com/path/to/your/image.jpg", // Update this to the actual image URL you want to display
-    //     width: 800,
-    //     height: 600,
-    //     alt: "Grant Wasserman's Portfolio",
-    //   },
-    // ],
-    type: "website",
-  },
+  title: "Grant Wasserman | Software Engineer",
+  description:
+    "Portfolio of Grant Wasserman, a software engineer: projects, work at Google, Garmin, Kiewit and Speedway Motors, and a blog.",
+};
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Grant Wasserman",
+  url: "https://www.grantwasserman.com",
+  image: "https://www.grantwasserman.com/Headshot.webp",
+  jobTitle: "Software Engineer",
+  sameAs: ["https://github.com/GrantWass", "https://www.linkedin.com/in/grant-wass/"],
 };
 
 export default function Home() {
   return (
     <div className={styles.container}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Header />
 
       <main className={styles.main}>

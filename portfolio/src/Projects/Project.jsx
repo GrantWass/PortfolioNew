@@ -1,23 +1,17 @@
 "use client"; 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import "./projectSlider.css"
 
 
 export default function ClientSideProjects({project, index, activeProject}) {
-  const router = useRouter();
-
-  const handleProjectClick = (slug) => {
-    router.push(`/project/${slug}`);
-  };
-
   return (
         <div
             key={index}
             className="item">
             <div className="sideContent">
                 <Image className="sideContentImage" src={project.image} alt={project.title} width={100} height={100} />
-                <h3 className="sideContentTitle">{project.title}</h3>
+                <h3 className="sideContentTitle"><Link href={`/project/${project.slug}`}>{project.title}</Link></h3>
             </div>
             {project.title == activeProject ?
             <div className="content">
@@ -26,7 +20,7 @@ export default function ClientSideProjects({project, index, activeProject}) {
                 </div>
                 <h3>{project.title}</h3>
                 <div className="links">
-                <button type="button" onClick={() => handleProjectClick(project.slug)}>Learn More</button>
+                <Link href={`/project/${project.slug}`}>Learn More</Link>
                 {project.title === "Interactive Neural Network" && <a href="https://nn-visual.com" target="_blank" rel="noopener noreferrer">nn-visual.com</a>}
                 </div>
                 <div className="technologies">

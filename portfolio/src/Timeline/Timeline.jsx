@@ -69,6 +69,7 @@ const experiences = [
     type: "Internship",
     dates: "May 2026 - August 2026",
     image: "/google.png",
+    link: "/google",
     start: 75,
     end: 100,
     position: 'below',
