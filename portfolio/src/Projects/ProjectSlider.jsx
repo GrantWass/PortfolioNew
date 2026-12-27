@@ -86,19 +86,24 @@ const Home = () => {
   const [activeProject, setActiveProject] = useState(projects[1].title);
   
   useEffect(() => {
+    const container = document.querySelector(".main");
     const slider = document.querySelector(".slider");
     const prevButton = document.querySelector(".prev");
     const nextButton = document.querySelector(".next");
   
     let intervalId;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   
+    // Holds still while someone points at the slider, tabs through it, or has asked for less motion.
     const startAutoSlide = () => {
       clearInterval(intervalId);
+      if (reducedMotion.matches || container.matches(":hover") || container.querySelector(":focus-visible")) return;
       intervalId = setInterval(() => {
         nextButton.click();
       }, 8000);
     };
-  
+
     const activate = (e) => {
       const items = document.querySelectorAll(".item");
       if (e.target.matches(".next")) {
@@ -112,12 +117,18 @@ const Home = () => {
   
     prevButton.addEventListener("click", activate);
     nextButton.addEventListener("click", activate);
-  
+
+    const pauseEvents = ["mouseenter", "mouseleave", "focusin", "focusout"];
+    pauseEvents.forEach((name) => container.addEventListener(name, startAutoSlide));
+    reducedMotion.addEventListener("change", startAutoSlide);
+
     startAutoSlide(); 
   
     return () => {
       prevButton.removeEventListener("click", activate);
       nextButton.removeEventListener("click", activate);
+      pauseEvents.forEach((name) => container.removeEventListener(name, startAutoSlide));
+      reducedMotion.removeEventListener("change", startAutoSlide);
       clearInterval(intervalId);
     };
   }, []);
