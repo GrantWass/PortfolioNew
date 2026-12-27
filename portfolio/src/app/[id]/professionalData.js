@@ -17,7 +17,7 @@ const professionalData = {
   kiewit: {
     title: "Software Engineer",
     company: "Kiewit",
-    duration: "Septemeber 2024 - May 2025 · 9 months",
+    duration: "September 2024 - May 2025 · 9 months",
     location: "Raikes School Design Studio program",
     tasks: [
       "Virtual Reality: Creating a virtual reality environment for recruitment and onboarding through Unity (C#).",
@@ -40,11 +40,14 @@ const professionalData = {
     image: "/garminHeaderNew.png",
   },
   google: {
-    title: "Software Engineer",
+    title: "Software Engineering Intern",
     company: "Google",
     duration: "May 2026 - August 2026 · 3 months",
-    location: "Internship",
+    location: "Boulder, Colorado · Developer Productivity",
     tasks: [
+      "Used static analysis and internal tools to identify build bottlenecks and optimize developer workflows at scale",
+      "Integrated asynchronous agentic workflows to automatically surface and prioritize optimization opportunities",
+      "Worked in Python with a focus on AI/ML",
     ],
     image: "/google_header.png",
   },
