@@ -4,11 +4,9 @@ import Image from "next/image";
 import "./projectSlider.css"
 
 
-export default function ClientSideProjects({project, index, activeProject}) {
+export default function ClientSideProjects({project, activeProject}) {
   return (
-        <div
-            key={index}
-            className="item">
+        <li className="item">
             <div className="sideContent">
                 <Image className="sideContentImage" src={project.image} alt={project.title} width={100} height={100} />
                 <h3 className="sideContentTitle"><Link href={`/project/${project.slug}`}>{project.title}</Link></h3>
@@ -20,17 +18,17 @@ export default function ClientSideProjects({project, index, activeProject}) {
                 </div>
                 <h3>{project.title}</h3>
                 <div className="links">
-                <Link href={`/project/${project.slug}`}>Learn More</Link>
+                <Link href={`/project/${project.slug}`}>Learn More<span className="sr-only"> about {project.title}</span></Link>
                 {project.title === "Interactive Neural Network" && <a href="https://nn-visual.com" target="_blank" rel="noopener noreferrer">nn-visual.com</a>}
                 </div>
                 <div className="technologies">
                     {project.technologies.map((tech, idx) => (
-                    <span key={idx} style={{ color: tech.color }}>
+                    <span key={idx} aria-hidden="true" style={{ color: tech.color }}>
                         {tech.icon}
                     </span>
                     ))}
                 </div>
             </div> : false}
-        </div>
+        </li>
   );
 }

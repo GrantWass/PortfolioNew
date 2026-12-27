@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./project.module.css";
 import projectData from "./projectData";
 import Lightbox from "./lightbox";
+import JsonLd from "../../../JsonLd";
 
 export const dynamicParams = false;
 
@@ -50,6 +51,7 @@ export default function ProjectPage({ params }) {
 
   return (
     <div className={styles.pageContainer}>
+      <JsonLd path={`/project/${id}`} {...{ "@type": "CreativeWork" }} name={project.title} description={project.summary} />
       <div className={styles.contentWrapper}>
         <Link href="/" className={styles.backArrow}>
           <FiArrowLeft size={36} />

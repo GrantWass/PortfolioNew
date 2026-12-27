@@ -4,10 +4,10 @@ import { blogData } from "./blog/[id]/blogData";
 
 export default function sitemap() {
   return [
-    "",
-    "/blog",
-    ...Object.keys(professionalData).map((id) => `/${id}`),
-    ...Object.keys(projectData).map((id) => `/project/${id}`),
-    ...Object.keys(blogData).map((id) => `/blog/${id}`),
-  ].map((path) => ({ url: `https://www.grantwasserman.com${path}` }));
+    { path: "" },
+    { path: "/blog" },
+    ...Object.keys(professionalData).map((id) => ({ path: `/${id}` })),
+    ...Object.keys(projectData).map((id) => ({ path: `/project/${id}` })),
+    ...Object.values(blogData).map(({ id, date }) => ({ path: `/blog/${id}`, lastModified: new Date(`${date} UTC`) })),
+  ].map(({ path, ...rest }) => ({ url: `https://www.grantwasserman.com${path}`, ...rest }));
 }

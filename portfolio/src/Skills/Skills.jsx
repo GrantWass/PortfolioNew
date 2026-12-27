@@ -144,7 +144,7 @@ export default function SkillGraph() {
             {cat.skills.map((skill) => (
               <div key={skill.name} className={styles.skillChip}>
                 <span style={{ color: skill.color, display: "flex", alignItems: "center" }}>
-                  {skill.icon}
+                  <span aria-hidden="true">{skill.icon}</span>
                 </span>
                 <span className={styles.chipLabel}>{skill.name}</span>
               </div>

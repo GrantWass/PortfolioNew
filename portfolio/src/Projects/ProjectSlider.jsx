@@ -126,7 +126,7 @@ const Home = () => {
     <div className="main">
       <ul className="slider">
         {projects.map((project, index) => (
-          <Project key={index} project={project} index={index} activeProject={activeProject} />
+          <Project key={index} project={project} activeProject={activeProject} />
         ))}
       </ul>
       <div className="move">

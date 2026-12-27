@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./professional.module.css";
 import professionalData from "./professionalData";
 import Image from "next/image";
+import JsonLd from "../../JsonLd";
 
 // Any other address is a real 404.
 export const dynamicParams = false;
@@ -47,6 +48,7 @@ export default function ProfessionalPage({ params }) {
 
   return (
     <div className={styles.pageContainer}>
+      <JsonLd path={`/${id}`} {...{ "@type": "WebPage" }} name={`${experience.title} at ${experience.company}`} />
       <div className={styles.contentWrapper}>
         <div className={styles.headerImage}>
           <Image

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import styles from './blog.module.css';
+import JsonLd from '../../JsonLd';
 
 const blogPosts = [
   {
@@ -25,6 +26,16 @@ export const metadata = {
 export default function BlogPage() {
   return (
     <div className={styles.container}>
+      <JsonLd
+        path="/blog"
+        {...{ '@type': 'Blog' }}
+        name="Grant Wasserman's blog"
+        blogPost={blogPosts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          url: `https://www.grantwasserman.com/blog/${post.id}`,
+        }))}
+      />
       <div className={styles.header}>
         <Link href="/" className={styles.backLink}>
           ← Back to Home
