@@ -25,6 +25,7 @@ export function Footer() {
           <a href="https://www.instagram.com/gran_t12/">Instagram</a>
           <a href="https://www.strava.com/athletes/39084065">Strava</a>
         </p>
+        <p className="credit">3D desk by dook (CC-BY), from Poly Pizza, with my own changes.</p>
       </div>
     </footer>
   );

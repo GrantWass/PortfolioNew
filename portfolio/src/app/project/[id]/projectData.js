@@ -46,7 +46,8 @@ const projectData = {
     title: "Skeptic",
     result: "Machine learning for five-minute crypto markets, and the testing needed to distrust it.",
     summary: "A research and trading system for Polymarket's five-minute crypto up/down markets.",
-    images: ["/skeptic.png"],
+    images: ["/old-vs-new-data.png"],
+    caption: "An illustration of the idea, not real results.",
     problem:
       "Can a model find an edge in a market that settles every five minutes? It's easy to find a strategy that looks profitable on past data. The hard part is knowing whether it's real.",
     decision:
@@ -65,7 +66,7 @@ const projectData = {
     title: "Agent Orchestration",
     result: "A backend that ran several AI agents side by side, with queues, memory, and daily routines.",
     summary: "A backend I built to coordinate several autonomous AI agents, with task queues, searchable memory, and scheduled daily routines.",
-    images: ["/agent-orchestration.png"],
+    images: ["/agents.png"],
     background:
       "This project explored what it takes to run several AI agents side by side: giving each one its own conversation and memory, choosing the right model for the job, and keeping a person in the loop through approvals. I have since simplified it into a private app for running coding agents from my phone.",
     whatIDid: [

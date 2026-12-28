@@ -10,7 +10,7 @@ export const metadata = {
   verification: { google: "pjIE_CEOaemvL9AowwkQj0pX5UqWGrT3iFtc7tMLNx0" }, // Search Console, see studio/posting
 };
 
-export const viewport = { themeColor: "#ffc933" };
+export const viewport = { themeColor: "#eef3f0" };
 
 export default function RootLayout({ children }) {
   return (

@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#ffc933", color: "#15171c" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0f5c43", color: "#fff" }}>
         <div style={{ fontSize: 88, fontWeight: 700 }}>Grant Wasserman</div>
         <div style={{ fontSize: 40, marginTop: 24, opacity: 0.75 }}>Software engineer, joining Google in 2027</div>
       </div>

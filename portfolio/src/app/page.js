@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import experience from "./experience";
+import Desk from "../components/Desk";
 import TrainDemo from "../components/TrainDemo";
 import { BreakDemo, GuessDemo } from "../components/ProjectDemos";
 import { EMAIL, Footer, Nav } from "../components/Shell";
 import projectData from "./project/[id]/projectData";
 import { blogData } from "./blog/[id]/blogData";
-import headshot from "/public/Headshot.webp";
+import portrait from "/public/portrait.webp";
 
 export const metadata = {
   title: "Grant Wasserman | Software Engineer",
@@ -57,12 +58,13 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <header className="hero">
-        <div className="hero-side">
-          <Nav />
+        <Nav />
+        <div className="wrap hero-grid">
           <div className="hero-text">
-            <h1>I make complicated things easy to see.</h1>
+            <Image src={portrait} alt="Grant Wasserman" className="portrait" priority sizes="128px" />
+            <h1>Grant Wasserman</h1>
             <p className="lead">
-              <b>I&apos;m Grant Wasserman, a software engineer.</b> I&apos;m finishing a master&apos;s in computer science at Nebraska, then joining Google in Seattle in August 2027.
+              Software engineer finishing a master&apos;s in computer science at Nebraska. Joining Google in Seattle in August 2027.
             </p>
             <p className="hero-links">
               <a className="btn" href={`mailto:${EMAIL}`}>Email me</a>
@@ -70,8 +72,8 @@ export default function Home() {
               <a href="https://github.com/GrantWass">GitHub</a>
             </p>
           </div>
+          <Desk />
         </div>
-        <Image src={headshot} alt="Grant Wasserman" className="hero-photo" priority placeholder="blur" sizes="(max-width: 900px) 100vw, 44vw" />
       </header>
 
       <main>
@@ -95,31 +97,26 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="projects" className="section">
-          <div className="wrap">
-            <h2>Things I&apos;ve built</h2>
-            <div className="project big">
-              <ProjectText id="neural-network" />
-              <TrainDemo />
-            </div>
-          </div>
-          <div className="project-pair">
-            <div className="wrap">
-              <div className="project"><ProjectText id="ultron" /><BreakDemo /></div>
-              <div className="project"><ProjectText id="skeptic" /><GuessDemo /></div>
-            </div>
-          </div>
-          <ul className="wrap more">
-            {["travela", "run-tracker", "agent-orchestration", "secret-gitler"].map((id) => (
-              <li key={id}>
-                <Image src={projectData[id].images[0]} alt="" width={960} height={540} sizes="(max-width: 700px) 92vw, 560px" />
-                <ProjectText id={id} />
-              </li>
+        <section id="projects" className="wrap section">
+          <h2>Things I&apos;ve built</h2>
+          <div className="projects">
+            {[["neural-network", TrainDemo, "A small real network, training in your browser."],
+              ["ultron", BreakDemo, "Your browser really throws these errors. The fixes are prewritten here; Ultron writes its own."],
+              ["skeptic", GuessDemo, "This price is random, so any winning streak is luck."]].map(([id, Demo, note]) => (
+              <article key={id}><Demo /><p className="note">{note}</p><ProjectText id={id} /></article>
             ))}
-          </ul>
+          </div>
+          <div className="projects four">
+            {[["travela", "/thumb-travela.webp"], ["run-tracker", "/thumb-runs.webp"], ["agent-orchestration", "/agents.png"], ["secret-gitler", "/thumb-game.webp"]].map(([id, src]) => (
+              <article key={id}>
+                <Image src={src} alt="" width={960} height={540} sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 300px" />
+                <ProjectText id={id} />
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section className="band facts">
+        <section className="facts">
           <div className="wrap">
             <div>
               <h2>Education</h2>

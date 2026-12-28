@@ -30,6 +30,7 @@ export default function ProjectPage({ params }) {
       <div className={p.images.length === 1 ? "shots one" : "shots"}>
         {p.images.map((src, i) => <Image key={src} src={src} alt={`${p.title}, picture ${i + 1}`} width={1200} height={680} sizes="(max-width: 900px) 92vw, 830px" priority={i === 0} />)}
       </div>
+      {p.caption && <p className="note">{p.caption}</p>}
       <div className="prose">
         {sections.filter(([, text]) => text).map(([heading, text]) => <Fragment key={heading}><h2>{heading}</h2><p>{text}</p></Fragment>)}
         <h2>What I built</h2>
