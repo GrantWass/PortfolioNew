@@ -119,7 +119,7 @@ const projectData = {
       "Automated configuration tuning, and deployed to a production server with monitoring and session reports",
     ],
     whatILearned:
-      "Skeptic asks whether a model can find an edge in markets that settle every five minutes. The hardest part is measurement: a strategy that looks good in a backtest still has to hold up on newer data, and several early signals faded as the market became more efficient. Live trading is currently switched off while I research new strategies.",
+      "Skeptic asks whether a model can find an edge in markets that settle every five minutes. The hardest part is measurement: a strategy that looks good in a backtest still has to hold up on newer data, and several early signals faded as the market became more efficient.",
   },
 
   "agent-orchestration": {
