@@ -3,7 +3,7 @@ import Link from "next/link";
 import experience from "./experience";
 import Desk from "../components/Desk";
 import TrainDemo from "../components/TrainDemo";
-import { BreakDemo, GuessDemo } from "../components/ProjectDemos";
+import { EdgeDemo, FixDemo } from "../components/ProjectDemos";
 import { EMAIL, Footer, Nav } from "../components/Shell";
 import projectData from "./project/[id]/projectData";
 import { blogData } from "./blog/[id]/blogData";
@@ -100,9 +100,9 @@ export default function Home() {
         <section id="projects" className="wrap section">
           <h2>Things I&apos;ve built</h2>
           <div className="projects">
-            {[["neural-network", TrainDemo, "A small real network, training in your browser."],
-              ["ultron", BreakDemo, "Your browser really throws these errors. The fixes are prewritten here; Ultron writes its own."],
-              ["skeptic", GuessDemo, "This price is random, so any winning streak is luck."]].map(([id, Demo, note]) => (
+            {[["neural-network", TrainDemo, "A real network, training in your browser right now."],
+              ["ultron", FixDemo, "From an error to a suggested fix, using your own code. A replay of the idea."],
+              ["skeptic", EdgeDemo, "A simulation with random strategies, not real results."]].map(([id, Demo, note]) => (
               <article key={id}><Demo /><p className="note">{note}</p><ProjectText id={id} /></article>
             ))}
           </div>

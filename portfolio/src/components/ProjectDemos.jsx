@@ -1,85 +1,68 @@
 "use client";
-import { useEffect, useState } from "react";
+import Loop from "./Loop";
+import { random } from "./tinyNet.mjs";
 
-// Each `run` really throws; the message shown is the one your browser produced.
-const BUGS = [
-  { name: "Empty cart", file: "cart.js", line: "return cart.items.length;", fix: "return cart?.items?.length ?? 0;", why: "The cart is undefined until it loads, so check before reading from it.",
-    run: () => { const cart = undefined; return cart.items.length; } },
-  { name: "Bad reply", file: "api.js", line: "const user = JSON.parse(body);", fix: "if (!res.ok) throw new Error(res.status);\nconst user = await res.json();", why: "The server sent an HTML error page instead of JSON. Check the response first.",
-    run: () => JSON.parse("<html>") },
-  { name: "Endless loop", file: "tree.js", line: "return depth(node.parent) + 1;", fix: "if (!node.parent) return 0;\nreturn depth(node.parent) + 1;", why: "Nothing stops the function from calling itself. Add an end case.",
-    run: () => { const depth = () => depth() + 1; return depth(); } },
-];
-export function BreakDemo() {
-  const [caught, setCaught] = useState(null);
-  const trigger = (bug) => {
-    try { bug.run(); } catch (e) { setCaught({ bug, message: `${e.name}: ${e.message}` }); }
-  };
-  useEffect(() => { trigger(BUGS[0]); }, []);
+// Ultron: an error arrives, the right file is found, and a fix is written.
+const FILES = ["nav.js", "api.js", "user.js", "cart.js"];
+const FIX = "return cart?.items?.length ?? 0;";
+export function FixDemo() {
   return (
-    <div className="demo">
-      <div className="demo-view report" aria-live="polite">
-        {caught && (
-          <>
-            <p className="report-msg">{caught.message}</p>
-            <pre><span>{caught.bug.file}</span>{"\n"}<del>{caught.bug.line}</del>{"\n"}<ins>{caught.bug.fix}</ins></pre>
-            <p>{caught.bug.why}</p>
-          </>
-        )}
-      </div>
-      <div className="demo-bar">
-        <div className="picks" role="group" aria-label="Cause an error">
-          {BUGS.map((b) => <button key={b.name} type="button" aria-pressed={caught?.bug === b} onClick={() => trigger(b)}>{b.name}</button>)}
-        </div>
-      </div>
-    </div>
+    <Loop length={10.5} still={8} className="dark" label="Ultron catches an error, finds the file it came from, and suggests a one-line fix">
+      {(t) => {
+        const looking = Math.floor((t - 2.3) / 0.4);
+        const found = looking >= FILES.length - 1;
+        return (
+          <div className="fix">
+            <div className={t > 0.4 && t < 10.1 ? "" : "off"}><h4>Error caught</h4><p className="error">Cannot read properties of undefined (reading &apos;items&apos;)</p></div>
+            <div className={t > 2 && t < 10.1 ? "" : "off"}>
+              <h4>{found ? "Found it in your code" : "Looking through your code"}</h4>
+              <p className="files">{FILES.map((f, i) => <span key={f} className={found && i === FILES.length - 1 ? "found" : i === looking ? "look" : ""}>{f}</span>)}</p>
+            </div>
+            <div className={t > 4.4 && t < 10.1 ? "" : "off"}>
+              <h4>Suggested fix</h4>
+              <pre><del>return cart.items.length;</del><ins>{FIX.slice(0, Math.max(0, Math.floor((t - 5.1) * 22)))}</ins></pre>
+            </div>
+          </div>
+        );
+      }}
+    </Loop>
   );
 }
 
-// Chance that coin flips alone do at least this well.
-const byLuck = (wins, n) => {
-  let sum = 0, ways = 1;
-  for (let k = 0; k <= n; k++) { if (k >= wins) sum += ways; ways = (ways * (n - k)) / (k + 1); }
-  return sum / 2 ** n;
-};
-// The opening line is fixed so the server and browser draw the same thing.
-const START = [0, 0.6, 0.2, -0.5, -0.1, 0.7, 1.3, 0.9, 1.6, 1.2, 0.5, 0.8, 0.1, -0.6, -0.2, -0.9, -0.4, 0.3, 1.0, 0.6, 1.4, 2.1, 1.7, 1.1, 1.5, 0.9, 1.8, 2.4, 2.0, 2.6];
-const STEPS = 10, W = 370, H = 236;
-export function GuessDemo() {
-  const [path, setPath] = useState(START);
-  const [score, setScore] = useState({ wins: 0, n: 0, won: null });
-  const guess = (dir) => {
-    const next = [...path];
-    for (let i = 0; i < STEPS; i++) next.push(next.at(-1) + (Math.random() + Math.random() - 1) * 1.3);
-    const won = Math.sign(next.at(-1) - path.at(-1)) === dir;
-    setPath(next.slice(-(START.length + STEPS)));
-    setScore({ wins: score.wins + won, n: score.n + 1, won });
-  };
-  const { wins, n, won } = score;
-  const low = Math.min(...path), high = Math.max(...path), span = Math.max(3, high - low);
-  const points = path.map((v, i) => [(i / (START.length + STEPS - 1)) * W, H - 34 - ((v - low) / span) * (H - 74)]);
-  const line = (list) => list.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
-  const last = points.at(-1);
-  const luck = Math.round(byLuck(wins, n) * 100);
+// Skeptic: of many random strategies one always looks good, until it meets new data.
+const COUNT = 16, OLD = 44, NEW = 34, W = 370, H = 264, SPLIT = 208;
+function simulate(seed) {
+  const r = random(seed);
+  const walk = (from, n) => { const out = [from]; for (let i = 0; i < n; i++) out.push(out.at(-1) + r() + r() - 1); return out; };
+  const all = Array.from({ length: COUNT }, () => walk(0, OLD)).sort((a, b) => b.at(-1) - a.at(-1));
+  return { best: all[0], rest: all.slice(1), after: walk(all[0].at(-1), NEW) };
+}
+// Use the first run where the winner clearly fails, which is the case worth showing.
+const RUN = (() => { for (let seed = 1; ; seed++) { const s = simulate(seed); if (s.best.at(-1) > 5 && s.after.at(-1) < s.best.at(-1) - 4) return s; } })();
+const every = [...RUN.best, ...RUN.after, ...RUN.rest.flat()];
+const low = Math.min(...every), high = Math.max(...every);
+const y = (v) => H - 40 - ((v - low) / (high - low)) * (H - 90);
+const path = (values, from, width, part) => values.slice(0, Math.max(1, Math.ceil(values.length * part))).map((v, i) => `${i ? "L" : "M"}${(from + (i / (values.length - 1)) * width).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+const between = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+export function EdgeDemo() {
   return (
-    <div className="demo">
-      <div className="demo-view guess">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f5c43" stopOpacity="0.22" /><stop offset="1" stopColor="#0f5c43" stopOpacity="0" /></linearGradient></defs>
-          {[1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={(H / 4) * i} y2={(H / 4) * i} className="grid" />)}
-          <path d={`${line(points)}L${last[0].toFixed(1)} ${H}L0 ${H}Z`} fill="url(#fade)" />
-          <path d={line(points)} className="price" />
-          {n > 0 && <path d={line(points.slice(-STEPS - 1))} className={won ? "price won" : "price lost"} />}
-          {n === 0 && <line x1={last[0]} x2={last[0]} y1="0" y2={H} className="now" />}
-        </svg>
-        <p aria-live="polite">{n === 0 ? "Where does the price go next?" : <><b>{wins} of {n} right.</b> {n < 5 ? "Keep going." : `Luck alone does this well ${luck < 1 ? "less than 1" : luck}% of the time.`}</>}</p>
-      </div>
-      <div className="demo-bar">
-        <div className="picks" role="group" aria-label="Guess the price">
-          <button type="button" onClick={() => guess(1)}>Up</button>
-          <button type="button" onClick={() => guess(-1)}>Down</button>
-        </div>
-      </div>
-    </div>
+    <Loop length={11.5} still={9.5} label="Sixteen random strategies are tested on old data. The best one looks great, then loses on new data and is rejected">
+      {(t) => {
+        const draw = between(t, 0.3, 2.8), picked = t > 3.2, after = between(t, 5, 7.6);
+        return (
+          <div className="edge">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+              <rect x={SPLIT} width={W - SPLIT} height={H} className="new" />
+              <line x1="0" x2={W} y1={y(0)} y2={y(0)} className="base" />
+              {RUN.rest.map((s, i) => <path key={i} d={path(s, 0, SPLIT, draw)} opacity={picked ? 0.35 : 1} />)}
+              <path d={path(RUN.best, 0, SPLIT, draw)} className={picked ? "best" : ""} />
+              {after > 0 && <path d={path(RUN.after, SPLIT, W - SPLIT - 12, after)} className="after" />}
+            </svg>
+            <p aria-hidden="true">{!picked ? `Try ${COUNT} strategies` : t < 5 ? "One looks great" : t < 7.8 ? "Now test it on new data" : "It was luck. Rejected."}</p>
+            <span style={{ left: "1rem" }}>Old data</span><span style={{ left: `${(SPLIT / W) * 100 + 3}%` }}>New data</span>
+          </div>
+        );
+      }}
+    </Loop>
   );
 }

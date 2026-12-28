@@ -1,25 +1,29 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import useSeen from "./useSeen";
+import { useEffect, useRef } from "react";
+import Loop from "./Loop";
 import { LAYERS, accuracy, createNet, makeData, predict, trainEpoch } from "./tinyNet.mjs";
 
-const SHAPES = [["spiral", "Spiral"], ["ring", "Ring"], ["corners", "Corners"]];
+// Each pattern gets SECONDS: training for the first part, then a pause on the result.
+const SHAPES = [["spiral", 800], ["ring", 260], ["corners", 420]];
+const SECONDS = 7, TRAINING = 5;
 const GREEN = [15, 92, 67], ORANGE = [240, 122, 74];
-const GRID = 64, SIZE = 440, LIMIT = 1500;
+const GRID = 64, SIZE = 440;
 const nodeX = (l) => 12 + l * 45;
 const nodeY = (l, i) => 110 + (i - (LAYERS[l] - 1) / 2) * 34;
+const fresh = (kind) => ({ kind, net: createNet(4), data: makeData(kind) });
 
-export default function TrainDemo() {
+function Network({ t }) {
   const canvas = useRef(null);
   const heat = useRef(null);
-  const model = useRef({ net: createNet(4), data: makeData("spiral") });
-  const [shape, setShape] = useState("spiral");
-  const [run, setRun] = useState(0);
-  const [view, setView] = useState({ epoch: 0, right: 0.5, weights: model.current.net.layers.map((l) => l.w) });
-  const seen = useSeen(canvas);
+  const model = useRef(null);
+  const [kind, rounds] = SHAPES[Math.floor(t / SECONDS) % SHAPES.length];
+  const target = Math.round(Math.min(1, Math.max(0, (t % SECONDS) - 0.4) / TRAINING) * rounds);
+  if (model.current?.kind !== kind || model.current.net.step > target) model.current = fresh(kind);
+  const { net, data } = model.current;
+  while (net.step < target) trainEpoch(net, data);
+  const step = net.step;
 
-  const draw = useCallback(() => {
-    const { net, data } = model.current;
+  useEffect(() => {
     const ctx = canvas.current.getContext("2d");
     // Predict on a coarse grid, then let the browser smooth it up to size.
     if (!heat.current) { heat.current = document.createElement("canvas"); heat.current.width = heat.current.height = GRID; }
@@ -44,52 +48,28 @@ export default function TrainDemo() {
       ctx.fill();
       ctx.stroke();
     }
-    setView({ epoch: net.step, right: accuracy(net, data), weights: net.layers.map((l) => l.w.map((r) => [...r])) });
-  }, []);
-
-  useEffect(() => { draw(); }, [draw]);
-  // Trains by itself when it scrolls into view, for about five seconds.
-  useEffect(() => {
-    if (!seen) return;
-    const { net, data } = model.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      while (net.step < LIMIT) trainEpoch(net, data);
-      draw();
-      return;
-    }
-    let frame;
-    const tick = () => {
-      for (let i = 0; i < 5 && net.step < LIMIT; i++) trainEpoch(net, data);
-      draw();
-      if (net.step < LIMIT) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [seen, run, draw]);
-
-  const restart = (kind) => {
-    model.current = { net: createNet(4), data: makeData(kind) };
-    setShape(kind);
-    setRun((n) => n + 1);
-  };
+  }, [net, data, step]);
 
   return (
-    <div className="demo">
-      <div className="demo-view train">
-        <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label="Green and orange points, with the background showing which color the network predicts at each spot" />
-        <svg viewBox="0 0 160 220" aria-hidden="true">
-          {view.weights.flatMap((layer, l) => layer.flatMap((row, j) => row.slice(0, -1).map((w, i) => (
+    <div className="train">
+      <canvas ref={canvas} width={SIZE} height={SIZE} />
+      <div>
+        <svg viewBox="0 0 160 220">
+          {net.layers.flatMap(({ w: layer }, l) => layer.flatMap((row, j) => row.slice(0, -1).map((w, i) => (
             <line key={`${l}-${j}-${i}`} x1={nodeX(l)} y1={nodeY(l, i)} x2={nodeX(l + 1)} y2={nodeY(l + 1, j)} stroke={w > 0 ? "#0f5c43" : "#f07a4a"} strokeOpacity={Math.min(0.9, 0.15 + Math.abs(w) * 0.3).toFixed(2)} strokeWidth={Math.min(3.5, 0.5 + Math.abs(w) * 0.8).toFixed(2)} />
           ))))}
           {LAYERS.flatMap((n, l) => Array.from({ length: n }, (_, i) => <circle key={`${l}-${i}`} cx={nodeX(l)} cy={nodeY(l, i)} r="7" />))}
         </svg>
-      </div>
-      <div className="demo-bar">
-        <div className="picks" role="group" aria-label="Train on a pattern">
-          {SHAPES.map(([id, name]) => <button key={id} type="button" aria-pressed={shape === id} onClick={() => restart(id)}>{name}</button>)}
-        </div>
-        <p><b>{Math.round(view.right * 100)}%</b> correct</p>
+        <p><b>{Math.round(accuracy(net, data) * 100)}%</b> correct</p>
       </div>
     </div>
+  );
+}
+
+export default function TrainDemo() {
+  return (
+    <Loop length={SECONDS * SHAPES.length} still={SECONDS - 0.5} label="A small neural network learning to separate green points from orange ones, with its connections changing as it trains">
+      {(t) => <Network t={t} />}
+    </Loop>
   );
 }

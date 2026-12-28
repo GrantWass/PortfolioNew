@@ -5,7 +5,7 @@ import poster from "/public/desk.webp";
 
 // `at` is where the spot sits on the still picture, in percent. The 3D version moves it.
 const SPOTS = [
-  { id: "screen", name: "Computer", at: [37.2, 31], image: "/thumb-nn.webp",
+  { id: "screen", name: "Computer", at: [37.2, 31],
     text: "I started coding my senior year of high school, because I was curious and liked solving problems with logic. I've loved building things ever since." },
   { id: "globe", name: "Globe", at: [56.4, 33.8], image: "/travel3.jpeg",
     text: "I love planning trips, from mapping the route to finding places most people miss. Plenty of those trips will never happen." },
@@ -80,8 +80,8 @@ export default function Desk() {
         </button>
       ))}
       {spot && (
-        <div className="desk-card" role="status">
-          <Image src={spot.image} alt="" width={240} height={300} />
+        <div className={spot.image ? "desk-card" : "desk-card plain"} role="status">
+          {spot.image && <Image src={spot.image} alt="" width={240} height={300} />}
           <p>{spot.text}</p>
           <button type="button" aria-label="Close" onClick={() => setOpen(null)}>×</button>
         </div>
