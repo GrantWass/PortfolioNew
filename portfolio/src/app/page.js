@@ -56,24 +56,22 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <header className="band hero">
-        <Nav />
-        <div className="wrap hero-grid">
+      <header className="hero">
+        <div className="hero-side">
+          <Nav />
           <div className="hero-text">
-            <h1>Grant Wasserman</h1>
+            <h1>I make complicated things easy to see.</h1>
             <p className="lead">
-              I&apos;m a software engineer who likes making complicated things easy to see. I&apos;m finishing a master&apos;s in
-              computer science at Nebraska, then joining Google in Seattle in August 2027.
+              <b>I&apos;m Grant Wasserman, a software engineer.</b> I&apos;m finishing a master&apos;s in computer science at Nebraska, then joining Google in Seattle in August 2027.
             </p>
-            <p className="links">
-              <a href={`mailto:${EMAIL}`}>Email</a>
+            <p className="hero-links">
+              <a className="btn" href={`mailto:${EMAIL}`}>Email me</a>
               <a href="https://www.linkedin.com/in/grant-wass/">LinkedIn</a>
               <a href="https://github.com/GrantWass">GitHub</a>
-              <a href="/Resume_2026.pdf">Resume</a>
             </p>
           </div>
-          <Image src={headshot} alt="Grant Wasserman" className="hero-photo" priority sizes="(max-width: 800px) 70vw, 420px" />
         </div>
+        <Image src={headshot} alt="Grant Wasserman" className="hero-photo" priority placeholder="blur" sizes="(max-width: 900px) 100vw, 44vw" />
       </header>
 
       <main>
@@ -90,7 +88,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="work-did">{job.did}</p>
-                  <p>{job.more} <Link href={job.href}>Read more<span className="sr-only"> about {job.company}</span></Link></p>
+                  <p>{job.more}{job.href && <> <Link href={job.href}>{job.link}</Link></>}</p>
                 </div>
               </li>
             ))}

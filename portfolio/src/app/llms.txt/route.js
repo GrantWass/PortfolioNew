@@ -1,4 +1,4 @@
-import professionalData from "../[id]/professionalData";
+import experience from "../experience";
 import projectData from "../project/[id]/projectData";
 import { blogData } from "../blog/[id]/blogData";
 
@@ -13,7 +13,7 @@ export function GET() {
 > Software engineer. Portfolio of projects, work experience and writing.
 
 ## Experience
-${Object.entries(professionalData).map(([id, x]) => `- [${x.title} at ${x.company}](${SITE}/${id}): ${x.duration}`).join("\n")}
+${experience.map((x) => `- ${x.role} at ${x.company}, ${x.dates}: ${x.did}`).join("\n")}
 
 ## Projects
 ${Object.entries(projectData).map(([id, x]) => `- [${x.title}](${SITE}/project/${id}): ${x.summary}`).join("\n")}

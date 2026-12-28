@@ -38,11 +38,18 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .nav-home { margin-right: auto; }
 
-/* Hero */
-.hero-grid { display: grid; grid-template-columns: 1fr minmax(240px, 400px); gap: 3rem; align-items: end; }
-.hero-text { padding-block: clamp(2rem, 6vw, 5rem); display: grid; gap: 1.75rem; }
-.hero h1 { font-size: clamp(2.9rem, 8vw, 6.4rem); font-stretch: 125%; font-weight: 800; line-height: 0.92; letter-spacing: -0.035em; }
-.hero-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
+/* Hero: text lines up with .wrap on the left, the photo runs to the right edge */
+.hero { display: grid; grid-template-columns: 56fr 44fr; height: clamp(36rem, 100svh - 4rem, 54rem); }
+.hero-side { display: flex; flex-direction: column; padding: 0 clamp(2rem, 5vw, 5rem) 0 max(1.25rem, (100vw - 1180px) / 2); }
+.hero .nav { width: 100%; margin: 0; }
+.hero-text { margin-block: auto; padding-block: 2rem 4rem; }
+.hero h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); font-stretch: 112%; font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.hero .lead { margin-top: 1.75rem; max-width: 31rem; color: var(--soft); }
+.hero .lead b { color: var(--ink); font-weight: 600; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 2.25rem; font-weight: 600; }
+.hero-links .btn { background: var(--yellow); border-color: var(--yellow); color: var(--ink); padding: 0.75rem 1.5rem; text-decoration: none; }
+.hero-links .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.hero-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 55%; }
 
 /* Buttons */
 .btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; padding: 0.5rem 1.1rem; font-weight: 650; border-radius: 6px; }
@@ -137,13 +144,14 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .shots.one { max-width: 52rem; }
 
 @media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; height: auto; }
+  .hero-side { padding-inline: 1.25rem; }
+  .hero-text { padding-block: 2rem 3rem; }
+  .hero-photo { height: auto; aspect-ratio: 1; object-position: 50% 45%; }
   .project.big, .project-pair .wrap, .facts .wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .nav-home { flex-basis: 100%; }
-  .hero-grid { grid-template-columns: 1fr; gap: 0; }
-  .hero-text { padding-bottom: 2.25rem; }
-  .hero-photo { width: min(100%, 20rem); aspect-ratio: 1; }
   .train, .more { grid-template-columns: 1fr; }
   .photos { grid-template-columns: 1fr 1fr; }
   .work li { grid-template-columns: 56px 1fr; }
