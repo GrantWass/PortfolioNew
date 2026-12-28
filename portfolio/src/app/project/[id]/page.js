@@ -1,107 +1,41 @@
-import { FiArrowLeft } from "react-icons/fi";
+import { Fragment } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import styles from "./project.module.css";
 import projectData from "./projectData";
-import Lightbox from "./lightbox";
 import JsonLd from "../../../JsonLd";
+import { Page } from "../../../components/Shell";
 
 export const dynamicParams = false;
 
-// Define generateMetadata to replace next/head
-export async function generateMetadata({ params }) {
-  const { id } = params;
-  const project = projectData[id];
-
-  if (!project) {
-    return {
-      title: "Project not found | Grant Wasserman",
-    };
-  }
-
-  return {
-    title: `${project.title} | Grant Wasserman`,
-    description: project.summary,
-    keywords: `Web Development, React, Developer, JavaScript, C#, .NET, Full Stack, Project Management, Software Engineering, Grant Wasserman, ${project.title}`,
-    author: "Grant Wasserman",
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      url: `/project/${id}`,
-      type: "website",
-      images: [
-        {
-          url: project.images[0],
-        },
-      ],
-    },
-  };
-}
-
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return Object.keys(projectData).map((id) => ({ id }));
 }
 
+export function generateMetadata({ params }) {
+  const { title, summary, images } = projectData[params.id];
+  return {
+    title: `${title} | Grant Wasserman`,
+    description: summary,
+    openGraph: { title, description: summary, url: `/project/${params.id}`, type: "website", images: [images[0]] },
+  };
+}
+
 export default function ProjectPage({ params }) {
-  const { id } = params;
-  const project = projectData[id];
-
-  if (!project) {
-    return <div className={styles.notFound}>Project not found.</div>;
-  }
-
+  const p = projectData[params.id];
+  const sections = [["The problem", p.problem], ["A decision that mattered", p.decision], ["How it turned out", p.outcome], ["Background", p.background]];
   return (
-    <div className={styles.pageContainer}>
-      <JsonLd path={`/project/${id}`} {...{ "@type": "CreativeWork" }} name={project.title} description={project.summary} />
-      <div className={styles.contentWrapper}>
-        <Link href="/" className={styles.backArrow}>
-          <FiArrowLeft size={36} />
-        </Link>
-        <h1 className={styles.title}>{project.title}</h1>
-        <p className={styles.summary}>{project.summary}</p>
-        <Lightbox images={project.images} />
-
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>Project Background</h2>
-          <p className={styles.learnedParagraph}>{project.whatILearned}</p>
-        </div>
-
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>What I Did</h2>
-          <ul className={styles.bulletList}>
-            {project.whatIDid.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        {project.url && (
-          <div className={styles.section}>
-            <h2 className={styles.sectionTitle}>Project URL</h2>
-            <a
-              href={project.url}
-              className={styles.projectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {project.url}
-            </a>
-          </div>
-        )}
-
-        {project.github && (
-          <div className={styles.section}>
-            <h2 className={styles.sectionTitle}>GitHub</h2>
-            <a
-              href={project.github}
-              className={styles.projectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {project.github}
-            </a>
-          </div>
-        )}
+    <Page title={p.title} intro={p.summary}
+      meta={(p.url || p.github) && <span className="links">{p.url && <a href={p.url}>Open {new URL(p.url).hostname.replace("www.", "")}</a>}{p.github && <a href={p.github}>View the code</a>}</span>}>
+      <JsonLd path={`/project/${params.id}`} {...{ "@type": "CreativeWork" }} name={p.title} description={p.summary} />
+      <div className={p.images.length === 1 ? "shots one" : "shots"}>
+        {p.images.map((src, i) => <Image key={src} src={src} alt={`${p.title}, picture ${i + 1}`} width={1200} height={680} sizes="(max-width: 900px) 92vw, 830px" priority={i === 0} />)}
       </div>
-    </div>
+      <div className="prose">
+        {sections.filter(([, text]) => text).map(([heading, text]) => <Fragment key={heading}><h2>{heading}</h2><p>{text}</p></Fragment>)}
+        <h2>What I built</h2>
+        <ul>{p.whatIDid.map((item) => <li key={item}>{item}</li>)}</ul>
+        <p className="back"><Link href="/#projects">All projects</Link></p>
+      </div>
+    </Page>
   );
 }

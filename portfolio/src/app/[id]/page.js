@@ -1,85 +1,40 @@
-import { FiArrowLeft } from "react-icons/fi";
 import Link from "next/link";
-import styles from "./professional.module.css";
 import professionalData from "./professionalData";
-import Image from "next/image";
 import JsonLd from "../../JsonLd";
+import { Page } from "../../components/Shell";
 
 // Any other address is a real 404.
 export const dynamicParams = false;
 
-// Define generateMetadata to replace next/head
-export async function generateMetadata({ params }) {
-  const { id } = params;
-  const experience = professionalData[id];
-
-  if (!experience) {
-    return {
-      title: "Experience not found | Grant Wasserman",
-    };
-  }
-
-  return {
-    title: `${experience.title} at ${experience.company} | Grant Wasserman`,
-    description: `Professional experience as a ${experience.title} at ${experience.company}`,
-    keywords: `Software Developer, Full Stack, React, C#, Unity, Developer, Grant Wasserman, Web Development, ${experience.company}`,
-    author: "Grant Wasserman",
-    openGraph: {
-      title: experience.title,
-      description: `Professional experience at ${experience.company}`,
-      url: `/${id}`,
-      type: "website",
-      images: [experience.image],
-    },
-  };
-}
-
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return Object.keys(professionalData).map((id) => ({ id }));
 }
 
+export function generateMetadata({ params }) {
+  const { title, company, duration } = professionalData[params.id];
+  const description = `What Grant Wasserman did as a ${title} at ${company}, ${duration.split(" · ")[0]}.`;
+  return {
+    title: `${title} at ${company} | Grant Wasserman`,
+    description,
+    openGraph: { title: `${title} at ${company}`, description, url: `/${params.id}`, type: "website", images: ["/opengraph-image"] },
+  };
+}
+
 export default function ProfessionalPage({ params }) {
-  const { id } = params;
-  const experience = professionalData[id];
-
-  if (!experience) {
-    return <div className={styles.notFound}>Experience not found.</div>;
-  }
-
+  const job = professionalData[params.id];
   return (
-    <div className={styles.pageContainer}>
-      <JsonLd path={`/${id}`} {...{ "@type": "WebPage" }} name={`${experience.title} at ${experience.company}`} />
-      <div className={styles.contentWrapper}>
-        <div className={styles.headerImage}>
-          <Image
-            src={experience.image}
-            alt={`Header image for ${experience.title} at ${experience.company}`}
-            fill
-            priority
-          />
-        </div>
-        <Link href="/" className={styles.backArrow}>
-          <FiArrowLeft size={36} />
-        </Link>
-        <h1 className={styles.title}>
-          {experience.title} at {experience.company}
-        </h1>
-        <p className={styles.duration}>{experience.duration}</p>
-        <p className={styles.location}>{experience.location}</p>
-
-        <div className={styles.section}>
-          {!experience.tasks.length ? null : (
-            <>
-              <h2 className={styles.sectionTitle}>Responsibilities</h2>
-              <ul className={styles.bulletList}>
-                {experience.tasks.map((task, index) => (
-                  <li key={index}>{task}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
+    <Page title={job.company} intro={job.title} meta={`${job.duration.split(" · ")[0]}, ${job.location.replace(" · ", ", ")}`}>
+      <JsonLd path={`/${params.id}`} {...{ "@type": "WebPage" }} name={`${job.title} at ${job.company}`} />
+      <div className="prose">
+        <h2>What I did</h2>
+        <ul>
+          {job.tasks.map((task) => {
+            const [, label, text] = task.match(/^([A-Z][\w\s-]{2,40}): (.*)$/) ?? [null, null, task];
+            return <li key={task}>{label && <strong>{label}. </strong>}{text}</li>;
+          })}
+        </ul>
+        <p className="back"><Link href="/#work">All work</Link></p>
       </div>
-    </div>
+    </Page>
   );
 }

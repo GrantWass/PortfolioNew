@@ -1,16 +1,17 @@
-import Header from "../Header/Header";
-import styles from "./home.module.css";
-import Education from "../Education/Education";
-import Timeline from "../Timeline/Timeline";
-import Model from "../Model/DeskSection";
-import SkillMap from "@/Skills/Skills";
-import { GiClick } from "react-icons/gi";
-import Projects from "../Projects/ProjectSlider";
+import Image from "next/image";
+import Link from "next/link";
+import Experience from "../components/Experience";
+import TrainDemo from "../components/TrainDemo";
+import { BreakDemo, GuessDemo } from "../components/ProjectDemos";
+import { EMAIL, Footer, Nav } from "../components/Shell";
+import projectData from "./project/[id]/projectData";
+import { blogData } from "./blog/[id]/blogData";
+import headshot from "/public/Headshot.webp";
 
 export const metadata = {
   title: "Grant Wasserman | Software Engineer",
   description:
-    "Portfolio of Grant Wasserman, a software engineer: projects, work at Google, Garmin, Signature Performance, Kiewit and Speedway Motors, and a blog.",
+    "Grant Wasserman is a software engineer joining Google in Seattle in 2027. Play with small working pieces of his projects and his work at Google, Garmin, Signature Performance, Kiewit and Speedway Motors.",
 };
 
 const person = {
@@ -24,62 +25,123 @@ const person = {
   sameAs: ["https://github.com/GrantWass", "https://www.linkedin.com/in/grant-wass/"],
 };
 
+const skills = [
+  ["Languages", "Python, TypeScript, SQL, C#, Java, C++"],
+  ["Machine learning", "PyTorch, LightGBM, scikit-learn, Pandas, Spark"],
+  ["Building and shipping", "React, Next.js, FastAPI, .NET, Docker, AWS"],
+];
+
+const photos = [
+  ["/travel1.JPG", "Grant beside a river with mountains behind"],
+  ["/test1.jpg", "Grant on a beach with a surfboard"],
+  ["/nature2.JPG", "Grant hiking up a rocky mountain trail"],
+  ["/xc3.JPG", "Grant at a cross country meet in a Nebraska uniform"],
+];
+
+function ProjectText({ id }) {
+  const p = projectData[id];
+  return (
+    <div className="project-text">
+      <h3>{p.title}</h3>
+      <p>{p.result}</p>
+      <p className="links">
+        <Link href={`/project/${id}`}>How I built it<span className="sr-only">: {p.title}</span></Link>
+        {p.url && <a href={p.url}>{new URL(p.url).hostname.replace("www.", "")}</a>}
+      </p>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <div className={styles.container}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <Header />
+      <header className="band hero">
+        <Nav />
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <h1>Grant Wasserman</h1>
+            <p className="lead">
+              I&apos;m a software engineer who likes making complicated things easy to see. I&apos;m finishing a master&apos;s in
+              computer science at Nebraska, then joining Google in Seattle in August 2027.
+            </p>
+            <p className="links">
+              <a href={`mailto:${EMAIL}`}>Email</a>
+              <a href="https://www.linkedin.com/in/grant-wass/">LinkedIn</a>
+              <a href="https://github.com/GrantWass">GitHub</a>
+              <a href="/Resume_2026.pdf">Resume</a>
+            </p>
+          </div>
+          <Image src={headshot} alt="Grant Wasserman" className="hero-photo" priority sizes="(max-width: 800px) 70vw, 420px" />
+        </div>
+      </header>
 
-      <main className={styles.main}>
-        <section
-          className={styles.section}
-          style={{ marginBottom: "-20px", marginTop: "-50px" }}
-        >
-          <h2 style={{ marginBottom: "50px" }}>Projects</h2>
-          <Projects />
+      <main>
+        <section id="work" className="wrap section">
+          <h2>Where I&apos;ve worked</h2>
+          <p className="section-intro">Pick a job and try a small version of the problem. These are simplified for the page, not the real systems.</p>
+          <Experience />
         </section>
 
-        <section className={styles.section}>
-          <h2>
-            Professional Experience <GiClick size={30} />
-          </h2>
-          <Timeline />
+        <section id="projects" className="section">
+          <div className="wrap">
+            <h2>Things I&apos;ve built</h2>
+            <div className="project big">
+              <ProjectText id="neural-network" />
+              <TrainDemo />
+            </div>
+          </div>
+          <div className="project-pair">
+            <div className="wrap">
+              <div className="project"><ProjectText id="ultron" /><BreakDemo /></div>
+              <div className="project"><ProjectText id="skeptic" /><GuessDemo /></div>
+            </div>
+          </div>
+          <ul className="wrap more">
+            {["travela", "run-tracker", "agent-orchestration", "secret-gitler"].map((id) => (
+              <li key={id}>
+                <Image src={projectData[id].images[0]} alt="" width={960} height={540} sizes="(max-width: 700px) 92vw, 560px" />
+                <ProjectText id={id} />
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section
-          className={`${styles.section} ${styles.hideOnMobile}`} //Todo
-          style={{ marginBottom: "-20px" }}
-        >
-          <h2>
-            A Look Into My Life <GiClick size={30} />
-          </h2>
-          <Model />
+        <section className="band facts">
+          <div className="wrap">
+            <div>
+              <h2>Education</h2>
+              <h3>Master&apos;s in Computer Science</h3>
+              <p>University of Nebraska, focused on machine learning and AI. Finishing May 2027.</p>
+              <h3>Bachelor&apos;s in Computer Science, Data Science, and Mathematics</h3>
+              <p>Raikes School, University of Nebraska, with a business minor. Graduated May 2026 with Highest Honors and a 3.98 GPA.</p>
+              <p>Big Ten Distinguished Scholar and Academic All-Conference. AWS Certified Cloud Practitioner and IBM Data Engineering, both 2025.</p>
+            </div>
+            <div>
+              <h2>Tools I use</h2>
+              <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+          </div>
         </section>
 
-        <section className={styles.section}>
-          <h2>Education</h2>
-          <Education />
+        <section className="wrap section writing">
+          <h2>Writing</h2>
+          <ul>
+            {Object.values(blogData).reverse().map((b) => (
+              <li key={b.id}><Link href={`/blog/${b.id}`}>{b.title}</Link><span>{b.date}</span></li>
+            ))}
+          </ul>
         </section>
 
-        <section className={styles.section}>
-          <h2>
-            My Skills <GiClick size={30} />
-          </h2>
-          <SkillMap />
+        <section className="wrap section away">
+          <h2>Away from the keyboard</h2>
+          <p className="section-intro">I plan more trips than I could ever take, and I&apos;m happiest outside, usually hiking somewhere new with friends. I also ran cross country and track for Nebraska.</p>
+          <div className="photos">
+            {photos.map(([src, alt]) => <Image key={src} src={src} alt={alt} width={600} height={800} sizes="(max-width: 700px) 46vw, 290px" />)}
+          </div>
         </section>
       </main>
-
-      <footer className={styles.footer}>
-        <p>
-          &copy; {new Date().getFullYear()} Grant. All rights reserved. 3D
-          model: Desk by dook [CC-BY] via Poly Pizza.
-        </p>
-      </footer>
-
-      <div className={styles.tooltip}>
-        <GiClick size={18} />
-        <span>indicates this section is interactive</span>
-      </div>
-    </div>
+      <Footer />
+    </>
   );
 }

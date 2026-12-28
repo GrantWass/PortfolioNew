@@ -13,7 +13,6 @@ const professionalData = {
       "Agile Development: Learned and utilized modern agile development principles. Had the opportunity to run stand-ups, contribute to sprint planning, and create actionable tickets based on customer and manager input.",
       "Rapid Learning: Was open to developing in a new language and was successful through the help of mentors and teammates. Actively sought out issues outside of my comfort zone in order to gain useful domain knowledge.",
     ],
-    image: "/speedway.jpg",
   },
   kiewit: {
     title: "Software Engineer",
@@ -25,7 +24,6 @@ const professionalData = {
       "User Stories: Collaborated with sponsors and users to develop user stories and translate requirements into actionable development tasks, ensuring the final product aligns with both technical and business needs.",
       "Scalability and Reusability: Prepared the project for hand-off and future use with clear documentation, modular architecture, and robust design patterns.",
     ],
-    image: "/kiewit.png",
   },
   garmin: {
     title: "Software Engineering Intern",
@@ -38,7 +36,6 @@ const professionalData = {
       "Integrated modern tooling into a legacy C++ codebase, including an ONNX model and Python executables",
       "Led an AI-driven cartography initiative, presenting proof-of-concept demos to stakeholders and refining the project based on cartographer feedback",
     ],
-    image: "/garminHeaderNew.png",
   },
   signature: {
     title: "Project Development Manager",
@@ -52,7 +49,6 @@ const professionalData = {
       "Private Deployment: Built a client-server architecture that separates model inference from browser interaction, so locally hosted models can run on the sponsor's own infrastructure.",
       "Long-Running Workflows: Designed the system to support long-running autonomous workflows while maintaining data privacy.",
     ],
-    image: "/sig_header.png",
   },
   google: {
     title: "Software Engineering Intern",
@@ -65,7 +61,6 @@ const professionalData = {
       "Worked in Python with a focus on AI/ML",
       "Accepted a full-time offer to return as a Software Engineer in Seattle, starting August 2027",
     ],
-    image: "/google_header.png",
   },
 };
 
