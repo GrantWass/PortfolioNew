@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Experience from "../components/Experience";
+import experience from "./experience";
 import TrainDemo from "../components/TrainDemo";
 import { BreakDemo, GuessDemo } from "../components/ProjectDemos";
 import { EMAIL, Footer, Nav } from "../components/Shell";
@@ -11,7 +11,7 @@ import headshot from "/public/Headshot.webp";
 export const metadata = {
   title: "Grant Wasserman | Software Engineer",
   description:
-    "Grant Wasserman is a software engineer joining Google in Seattle in 2027. Play with small working pieces of his projects and his work at Google, Garmin, Signature Performance, Kiewit and Speedway Motors.",
+    "Grant Wasserman is a software engineer joining Google in Seattle in 2027. See his work at Google, Garmin, Signature Performance, Kiewit and Speedway Motors, and try his projects.",
 };
 
 const person = {
@@ -79,8 +79,22 @@ export default function Home() {
       <main>
         <section id="work" className="wrap section">
           <h2>Where I&apos;ve worked</h2>
-          <p className="section-intro">Pick a job and try a small version of the problem. These are simplified for the page, not the real systems.</p>
-          <Experience />
+          <ol className="work">
+            {experience.map((job) => (
+              <li key={job.company}>
+                <Image src={job.logo} alt="" width={56} height={56} />
+                <div>
+                  <h3>{job.company}</h3>
+                  <p>{job.role}</p>
+                  <p className="work-dates">{job.dates}</p>
+                </div>
+                <div>
+                  <p className="work-did">{job.did}</p>
+                  <p>{job.more} <Link href={job.href}>Read more<span className="sr-only"> about {job.company}</span></Link></p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="projects" className="section">

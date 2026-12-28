@@ -55,55 +55,17 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .picks button[aria-pressed="true"] { background: var(--yellow); }
 .picks button:hover { border-color: var(--blue); color: var(--blue); }
 .demo-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.demo-hint { font-weight: 600; text-wrap: pretty; }
 .demo-read { font-variant-numeric: tabular-nums; }
 .note { font-size: 0.9375rem; color: var(--soft); }
-input[type="range"] { width: 100%; accent-color: var(--blue); height: 1.75rem; }
 
-/* Work: the list on the left, the chosen job's piece on the right */
-.work { position: relative; margin-top: 2.5rem; padding-right: calc(56% + 2.5rem); min-height: 34rem; }
-.job { border-top: 2px solid var(--line); padding-block: 1rem; }
-.job.active { border-color: var(--ink); }
-.job-pick { display: grid; grid-template-columns: 44px 1fr; gap: 0 0.9rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
-.job-pick img { grid-row: span 2; width: 44px; height: 44px; object-fit: contain; border-radius: 6px; }
-.job-pick b { display: block; font-size: 1.2rem; font-stretch: 112%; line-height: 1.2; }
-.job-pick:hover b, .job.active .job-pick b { color: var(--blue); }
-.job-dates { color: var(--soft); font-size: 0.9375rem; }
-.job-text > p { margin: 0.5rem 0 0 calc(44px + 0.9rem); line-height: 1.45; }
-.job-text a { white-space: nowrap; }
-.stage { position: absolute; right: 0; top: 0; width: 56%; height: 100%; }
-.demo { position: sticky; top: 1.5rem; background: var(--wash); border-radius: 10px; padding: clamp(1.25rem, 3vw, 2.25rem); min-height: 31rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
-
-.build { display: grid; gap: 0.6rem; }
-.build button { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: center; border: 0; background: none; padding: 0; text-align: left; }
-.build-row { background: #fff; border-radius: 4px; height: 2.6rem; display: block; }
-.build i { display: block; height: 100%; background: #aeb5c1; border-radius: 4px; transition: width 0.35s, margin 0.35s; }
-.build .critical i { background: var(--blue); }
-.build button:hover i { box-shadow: inset 0 0 0 3px var(--ink); }
-.build button[aria-pressed="true"] span:first-child { font-weight: 700; }
-
-.portal { position: relative; aspect-ratio: 2 / 1; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font-size: 0.9375rem; }
-.portal div { position: absolute; border: 2px solid var(--line); border-radius: 5px; padding: 0.35rem 0.7rem; transition: border-color 0.2s 0.7s, background 0.2s 0.7s; }
-.portal .field { left: 6%; right: 40%; top: 9%; }
-.portal .result { left: 6%; width: 42%; top: 38%; }
-.portal .result + .result { top: 61%; }
-.portal .status { right: 6%; bottom: 12%; width: 40%; }
-.portal .on { border-color: var(--blue); background: #e3eaff; }
-.portal .cursor { position: absolute; width: 30px; transition: left 0.7s ease-in-out, top 0.7s ease-in-out; }
-.cursor path { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
-
-.plot .axis { stroke: #b9c0cb; stroke-width: 2; }
-.plot .curve { fill: none; stroke: var(--ink); stroke-width: 4; }
-.plot .tangent { stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
-.plot circle { fill: var(--yellow); stroke: var(--ink); stroke-width: 3; }
-.map { border-radius: 8px; width: 100%; }
-.map path { cursor: pointer; transition: fill 0.3s; }
-.map path:hover { stroke: var(--blue); }
-.frame line { stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
-.parts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.dots { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; min-height: 7rem; }
-.dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
-.dots .paid { background: var(--yellow); }
+/* Work */
+.work { margin-top: 2.5rem; }
+.work li { display: grid; grid-template-columns: 56px 1fr 1.7fr; gap: 0.75rem 1.5rem; padding-block: 2rem; border-top: 2px solid var(--line); }
+.work img { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; }
+.work h3 { margin-bottom: 0.4rem; }
+.work-dates { color: var(--soft); }
+.work-did { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 650; line-height: 1.3; margin-bottom: 0.6rem; text-wrap: balance; }
+.work a { white-space: nowrap; }
 
 /* Projects */
 #projects { padding-block: 1rem 0; }
@@ -175,9 +137,6 @@ input[type="range"] { width: 100%; accent-color: var(--blue); height: 1.75rem; }
 .shots.one { max-width: 52rem; }
 
 @media (max-width: 900px) {
-  .work { padding-right: 0; min-height: 0; }
-  .stage { position: static; width: auto; height: auto; margin-top: 1.25rem; }
-  .demo { position: static; min-height: 0; }
   .project.big, .project-pair .wrap, .facts .wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
@@ -187,9 +146,8 @@ input[type="range"] { width: 100%; accent-color: var(--blue); height: 1.75rem; }
   .hero-photo { width: min(100%, 20rem); aspect-ratio: 1; }
   .train, .more { grid-template-columns: 1fr; }
   .photos { grid-template-columns: 1fr 1fr; }
-  .build button { grid-template-columns: 1fr; gap: 0.25rem; }
-  .build-row { height: 1.9rem; }
-  .portal { aspect-ratio: 3 / 2; }
+  .work li { grid-template-columns: 56px 1fr; }
+  .work li > :last-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
