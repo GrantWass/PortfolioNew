@@ -43,6 +43,11 @@
   position: relative;
 }
 
+.news {
+  margin: 1.75rem 0 0;
+  font-size: 1.15rem;
+}
+
 .highlight {
   font-weight: bolder;
   font-style: italic;

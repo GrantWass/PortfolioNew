@@ -17,14 +17,16 @@ const Education = () => {
         { name: "Data Science", icon: <FaDatabase /> },
       ],
       minor: { name: "Business", icon: <FaBriefcase /> },
-      graduation: "Graduation May 2026",
+      graduation: "Graduated May 2026 with Highest Honors",
     },
     masters: {
       degree: "Master of Science in Computer Science",
       major: { name: "Emphasis in AI and Machine Learning", icon: <LuBrainCircuit /> },
       graduation: "Graduation May 2027",
     },
-    gpa: "GPA: 3.97/4.00",
+    gpa: "GPA: 3.98/4.00",
+    honors: ["Big Ten Distinguished Scholar", "Academic All-Conference", "Dean's List"],
+    certifications: ["AWS Certified Cloud Practitioner (2025)", "IBM Data Engineering (2025)"],
     headerImage: "/unl_header.png",
     image: "/unl.png",
   };
@@ -82,6 +84,11 @@ const Education = () => {
               <GiGraduateCap /> <p>{educationData.masters.graduation}</p>
             </div>
         </div>
+      </div>
+
+      <div className={styles.recognition}>
+        <p><strong>Honors:</strong> {educationData.honors.join(" · ")}</p>
+        <p><strong>Certifications:</strong> {educationData.certifications.join(" · ")}</p>
       </div>
     </div>
   );

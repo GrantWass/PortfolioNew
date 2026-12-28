@@ -10,7 +10,7 @@ import Projects from "../Projects/ProjectSlider";
 export const metadata = {
   title: "Grant Wasserman | Software Engineer",
   description:
-    "Portfolio of Grant Wasserman, a software engineer: projects, work at Google, Garmin, Kiewit and Speedway Motors, and a blog.",
+    "Portfolio of Grant Wasserman, a software engineer: projects, work at Google, Garmin, Signature Performance, Kiewit and Speedway Motors, and a blog.",
 };
 
 const person = {
@@ -20,6 +20,7 @@ const person = {
   url: "https://www.grantwasserman.com",
   image: "https://www.grantwasserman.com/Headshot.webp",
   jobTitle: "Software Engineer",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Nebraska-Lincoln" },
   sameAs: ["https://github.com/GrantWass", "https://www.linkedin.com/in/grant-wass/"],
 };
 

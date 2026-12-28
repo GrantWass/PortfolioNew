@@ -102,6 +102,15 @@
     margin-left: 5px;
   }
   
+  .recognition {
+    text-align: center;
+    padding: 0 1rem 1rem;
+  }
+
+  .recognition p {
+    margin: 0.4rem 0;
+  }
+
   .gpaContainer {
     position: relative;
     text-align: center;

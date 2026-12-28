@@ -11,11 +11,66 @@ import {
   SiSupabase,
   SiStripe,
   SiOpenai,
+  SiFastify,
+  SiSqlite,
+  SiScikitlearn,
 } from "react-icons/si";
 import Project from "./Project";
 import "./projectSlider.css";
 
 const projects = [
+  {
+    title: "Agent Orchestration",
+    image: "/agent-orchestration.png",
+    slug: "agent-orchestration",
+    technologies: [
+      { icon: <SiTypescript />, color: "#007ACC" },
+      { icon: <SiFastify />, color: "#000000" },
+      { icon: <SiSqlite />, color: "#003B57" },
+    ],
+  },
+  {
+    title: "Interactive Neural Network",
+    image: "/nn.png",
+    slug: "neural-network",
+    technologies: [
+      { icon: <SiReact />, color: "#61DAFB" },
+      { icon: <SiJavascript />, color: "#F7DF1E" },
+      { icon: <FaPython />, color: "#3776AB" },
+      { icon: <FaAws />, color: "#FF9900" },
+    ],
+  },
+  {
+    title: "Ultron",
+    image: "/ultron_home.png",
+    slug: "ultron",
+    technologies: [
+      { icon: <SiTypescript />, color: "#007ACC" },
+      { icon: <SiNextdotjs />, color: "#000000" },
+      { icon: <SiSupabase />, color: "#3ECF8E" },
+      { icon: <SiStripe />, color: "#635BFF" },
+      { icon: <SiOpenai />, color: "#412991" },
+      { icon: <FaAws />, color: "#FF9900" },
+    ],
+  },
+  {
+    title: "Skeptic",
+    image: "/skeptic.png",
+    slug: "skeptic",
+    technologies: [
+      { icon: <FaPython />, color: "#3776AB" },
+      { icon: <SiScikitlearn />, color: "#F7931E" },
+    ],
+  },
+  {
+    title: "Travela",
+    image: "/travela_trip.png",
+    slug: "travela",
+    technologies: [
+      { icon: <SiNextdotjs />, color: "#000000" },
+      { icon: <SiVercel />, color: "#000000" },
+    ],
+  },
   {
     title: "Run Tracker",
     image: "/heatmap.png",
@@ -34,39 +89,6 @@ const projects = [
       { icon: <SiReact />, color: "#61DAFB" },
       { icon: <SiTypescript />, color: "#007ACC" },
       { icon: <SiMongodb />, color: "#47A248" },
-    ],
-  },
-  {
-    title: "Interactive Neural Network",
-    image: "/nn.png",
-    slug: "neural-network",
-    technologies: [
-      { icon: <SiReact />, color: "#61DAFB" },
-      { icon: <SiJavascript />, color: "#F7DF1E" },
-      { icon: <FaPython />, color: "#3776AB" },
-      { icon: <FaAws />, color: "#FF9900" },
-    ],
-  },
-  {
-    title: "Travela",
-    image: "/travela_trip.png",
-    slug: "travela",
-    technologies: [
-      { icon: <SiNextdotjs />, color: "#000000" },
-      { icon: <SiVercel />, color: "#000000" },
-    ],
-  },
-  {
-    title: "Ultron",
-    image: "/ultron_home.png",
-    slug: "ultron",
-    technologies: [
-      { icon: <SiTypescript />, color: "#007ACC" },
-      { icon: <SiNextdotjs />, color: "#000000" },
-      { icon: <SiSupabase />, color: "#3ECF8E" },
-      { icon: <SiStripe />, color: "#635BFF" },
-      { icon: <SiOpenai />, color: "#412991" },
-      { icon: <FaAws />, color: "#FF9900" },
     ],
   },
   {

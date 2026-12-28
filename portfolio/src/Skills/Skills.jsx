@@ -25,6 +25,8 @@ import {
   FaFireAlt,
   FaExchangeAlt,
   FaRegCheckSquare,
+  FaRProject,
+  FaTree,
 } from "react-icons/fa";
 import { LuBrainCircuit } from "react-icons/lu";
 import {
@@ -38,6 +40,9 @@ import {
   SiNextdotjs,
   SiScikitlearn,
   SiVercel,
+  SiPytorch,
+  SiFastapi,
+  SiCplusplus,
 } from "react-icons/si";
 import styles from "./skills.module.css";
 
@@ -67,6 +72,8 @@ const categories = [
       { name: "Java", icon: <FaJava size={15} />, color: "#007396" },
       { name: "C#", icon: <SiCsharp size={15} />, color: "#239120" },
       { name: ".NET", icon: <SiDotnet size={15} />, color: "#512BD4" },
+      { name: "FastAPI", icon: <SiFastapi size={15} />, color: "#009688" },
+      { name: "C++", icon: <SiCplusplus size={15} />, color: "#00599C" },
     ],
   },
   {
@@ -76,9 +83,11 @@ const categories = [
     accentColor: "#8b5cf6",
     skills: [
       { name: "Python", icon: <FaPython size={15} />, color: "#3776AB" },
+      { name: "PyTorch", icon: <SiPytorch size={15} />, color: "#EE4C2C" },
       { name: "TensorFlow", icon: <SiTensorflow size={15} />, color: "#FF6F00" },
       { name: "Pandas", icon: <SiPandas size={15} />, color: "#150458" },
       { name: "Scikit-Learn", icon: <SiScikitlearn size={15} />, color: "#F7931E" },
+      { name: "LightGBM", icon: <FaTree size={15} />, color: "#2E8B57" },
       { name: "Neural Nets", icon: <FaBrain size={15} />, color: "#8E44AD" },
       { name: "Apache Spark", icon: <FaFireAlt size={15} />, color: "#E25A1C" },
     ],
@@ -107,6 +116,7 @@ const categories = [
       { name: "Linear Algebra", icon: <FaSuperscript size={15} />, color: "#2980B9" },
       { name: "Proofs", icon: <FaRegCheckSquare size={15} />, color: "#4C8CBF" },
       { name: "Statistics", icon: <FaChartBar size={15} />, color: "#336791" },
+      { name: "R", icon: <FaRProject size={15} />, color: "#276DC3" },
     ],
   },
   {

@@ -15,6 +15,9 @@ export default function Header() {
         <div className={styles.subtitle}>
           I am a <WordTransition /> 
         </div>
+        <p className={styles.news}>
+          Joining Google in Seattle as a Software Engineer in August 2027
+        </p>
       </div>
       <div className={styles.imgContactContainer}>
         <div className={styles.imgContainer}>

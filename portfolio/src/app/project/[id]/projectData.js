@@ -47,13 +47,15 @@ const projectData = {
     images: ["/nn.png"],
     whatIDid: [
       "Designed and built a fully interactive neural network visualizer using React and TypeScript, with an intuitive UI for exploring forward and backward propagation.",
-      "Implemented core neural network logic from scratch, including weight initialization, activation functions, and gradient-based training updates.",
+      "Implemented the neural network from scratch in Python with NumPy, including weight initialization, activation functions, and backpropagation, and served it through FastAPI on AWS.",
       "Created real-time visuals to display how activations, weights, and gradients change during training for each layer and node.",
       "Integrated Chart.js to display live tracking of loss and accuracy over training epochs.",
       "Enabled user customization of network architecture, learning rate, training data, and other hyperparameters through a clean interface.",
+      "Grew the site to as many as 600 visitors in a day.",
     ],
     whatILearned:
       "This project deepened my understanding of neural network internals by building each component from the ground up. I gained practical experience with React, TypeScript, and state management for real-time UI updates. Implementing backpropagation manually helped solidify key machine learning concepts. I also learned how to design user-friendly visualizations for complex topics, and improved my ability to communicate technical processes interactively. Hosting and deployment further taught me how to bring standalone projects to production.",
+    url: "https://www.nn-visual.com",
   },
   "old-portfolio": {
     title: "Old Portfolio",
@@ -95,7 +97,7 @@ const projectData = {
     images: ["./ultron_home.png", "./ultron.png"],
     whatIDid: [
       "Built a lightweight SDK that installs in under a minute and captures unhandled JavaScript errors, network failures, Web Vitals, and session replay",
-      "Integrated Claude to generate AI fix suggestions by connecting a GitHub repository and reading actual source code — not generic stack trace analysis",
+      "Integrated a large language model to generate fix suggestions by connecting a GitHub repository and reading actual source code — not generic stack trace analysis",
       "Designed the full-stack platform with Next.js and Supabase, including authentication, billing via Stripe, and event ingestion via AWS Lambda",
       "Architected the SDK to be a drop-in alternative to Sentry with a smaller footprint and smarter error context",
     ],
@@ -103,6 +105,37 @@ const projectData = {
       "A full-stack error monitoring platform built as a lightweight alternative to Sentry. The differentiator is AI-generated fix suggestions: connect a GitHub repository and the AI reads the actual source to propose real code fixes — not boilerplate advice based on stack traces. Building this taught me how to design SDK ergonomics, manage event pipelines at scale, and integrate LLMs into a product flow in a way that's genuinely useful rather than a gimmick.",
     url: "https://ultron.live",
     github: "https://github.com/GrantWass/ultron",
+  },
+
+  "skeptic": {
+    title: "Skeptic",
+    summary:
+      "A research and trading system for Polymarket's five-minute crypto up/down markets, built on LightGBM models and real-time market data.",
+    images: ["/skeptic.png"],
+    whatIDid: [
+      "Built a multi-asset machine learning pipeline with LightGBM models trained on real-time price, volume, and order book data for 6 cryptocurrencies",
+      "Collected market data over WebSockets and built a backtesting framework to test strategies against it",
+      "Built an automated execution system with adaptive edge detection, and a live dashboard to watch it",
+      "Automated configuration tuning, and deployed to a production server with monitoring and session reports",
+    ],
+    whatILearned:
+      "Skeptic asks whether a model can find an edge in markets that settle every five minutes. The hardest part is measurement: a strategy that looks good in a backtest still has to hold up on newer data, and several early signals faded as the market became more efficient. Live trading is currently switched off while I research new strategies.",
+  },
+
+  "agent-orchestration": {
+    title: "Agent Orchestration System",
+    summary:
+      "A backend I built to coordinate multiple autonomous AI agents, with task queues, searchable memory, and scheduled daily routines.",
+    images: ["/agent-orchestration.png"],
+    whatIDid: [
+      "Built an orchestration backend in TypeScript, Fastify, and SQLite that manages multiple agents with task queues and per-agent conversations",
+      "Added recall across past conversations using SQLite full-text search (FTS5)",
+      "Integrated multiple LLM backends (Claude, Ollama, and DeepSeek) with routing logic and context-aware tool management",
+      "Implemented a scheduled routines engine for daily agent rounds, approvals, and summaries",
+      "Designed side-channel conversations so agents can work together on multi-step tasks",
+    ],
+    whatILearned:
+      "This project explored what it takes to run several AI agents side by side: giving each one its own conversation and memory, choosing the right model for the job, and keeping a person in the loop through approvals. I have since simplified it into a private app for running coding agents from my phone.",
   },
 
 };

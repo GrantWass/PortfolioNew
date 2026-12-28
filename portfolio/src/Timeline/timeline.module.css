@@ -147,6 +147,7 @@
      Must reset transform/position from the absolute desktop layout. */
   .eventLine {
     position: static !important;
+    box-sizing: border-box;
     width: 100% !important;
     height: auto !important;
     top: auto !important;

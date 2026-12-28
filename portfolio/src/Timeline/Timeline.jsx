@@ -21,7 +21,7 @@ const experiences = [
     title: "Software Engineer",
     company: "Kiewit",
     type: "Design Studio",
-    dates: "August 2024 - May 2025",
+    dates: "August 2024 - April 2025",
     image: "/kiewiticon.png",
     link: "/kiewit",
     start: 12.5,
@@ -30,7 +30,7 @@ const experiences = [
     color: "#FFCD23"
   },
   {
-    title: "Software Developer",
+    title: "Software Engineering Intern",
     company: "Garmin",
     type: "Internship",
     dates: "May 2025 - August 2025",
@@ -42,11 +42,12 @@ const experiences = [
     color: "#6DCFF6"
   },
   {
-    title: "Teaching Assistant",
+    title: "Learning Assistant, Math",
     company: "UNL",
     type: "Student Worker",
     dates: "August 2025 - May 2026",
     image: "/unl.png",
+    link: "/blog/teaching-calculus-taught-me-how-to-think-again",
     start: 45,
     end: 75,
     position: 'below',
@@ -58,6 +59,7 @@ const experiences = [
     type: "Design Studio",
     dates: "August 2025 - May 2026",
     image: "/sig.jpg",
+    link: "/signature",
     start: 45,
     end: 75,
     position: 'above',
